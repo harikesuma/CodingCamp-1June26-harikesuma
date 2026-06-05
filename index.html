@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+
+  <!-- Greeting Widget -->
+  <section id="greeting-widget" aria-label="Greeting widget">
+    <div class="widget-inner">
+      <p id="greeting-time" aria-label="Current time">00:00</p>
+      <p id="greeting-date" aria-label="Current date">Monday, 1 January 2025</p>
+      <h1 id="greeting-text">Good Morning</h1>
+
+      <div class="name-form">
+        <label for="name-input" class="sr-only">Your name</label>
+        <input
+          type="text"
+          id="name-input"
+          placeholder="Enter your name…"
+          maxlength="50"
+          aria-describedby="name-error"
+        />
+        <button id="name-save" aria-label="Save name">Save</button>
+        <span id="name-error" class="inline-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- Storage error for greeting widget -->
+      <span
+        id="greeting-storage-error"
+        class="inline-error storage-error hidden"
+        role="alert"
+        aria-live="polite"
+      >⚠️ Could not save greeting data. Storage may be full.</span>
+    </div>
+  </section>
+
+  <!-- Timer Widget -->
+  <section id="timer-widget" aria-label="Focus timer widget">
+    <div class="widget-inner timer-face">
+      <div id="timer-display" class="timer-display" aria-label="Timer display" aria-live="polite">25:00</div>
+
+      <div class="timer-controls">
+        <button id="timer-start" aria-label="Start timer">▶ Start</button>
+        <button id="timer-stop" aria-label="Stop timer" disabled>⏸ Stop</button>
+        <button id="timer-reset" aria-label="Reset timer">↺ Reset</button>
+      </div>
+
+      <div class="timer-alert hidden" id="timer-alert" role="alert" aria-live="assertive">
+        🎉 Session complete! Take a break.
+      </div>
+
+      <div class="duration-form">
+        <label for="timer-duration-input">Duration (minutes):</label>
+        <input
+          type="number"
+          id="timer-duration-input"
+          min="1"
+          max="120"
+          placeholder="25"
+          aria-describedby="timer-duration-error"
+        />
+        <button id="timer-duration-save" aria-label="Save timer duration">Save</button>
+        <span id="timer-duration-error" class="inline-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <!-- Storage error for timer widget -->
+      <span
+        id="timer-storage-error"
+        class="inline-error storage-error hidden"
+        role="alert"
+        aria-live="polite"
+      >⚠️ Could not save timer data. Storage may be full.</span>
+    </div>
+  </section>
+
+  <!-- To-Do Widget -->
+  <section id="todo-widget" aria-label="To-do list widget">
+    <div class="widget-inner notepad">
+      <h2>To-Do</h2>
+
+      <div class="todo-input-row">
+        <label for="todo-input" class="sr-only">New task</label>
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="Add a task…"
+          maxlength="100"
+          aria-describedby="todo-input-error"
+        />
+        <button id="todo-add" aria-label="Add task">＋ Add</button>
+        <span id="todo-input-error" class="inline-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="todo-toolbar">
+        <label for="todo-filter" class="sr-only">Filter tasks</label>
+        <select id="todo-filter" aria-label="Filter tasks">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="completed">Completed</option>
+          <option value="az">A–Z</option>
+        </select>
+        <span id="todo-count" aria-live="polite" aria-label="Incomplete task count">0 tasks left</span>
+      </div>
+
+      <ul id="todo-list" aria-label="Task list"></ul>
+
+      <!-- Storage error for todo widget -->
+      <span
+        id="todo-storage-error"
+        class="inline-error storage-error hidden"
+        role="alert"
+        aria-live="polite"
+      >⚠️ Could not save tasks. Storage may be full.</span>
+    </div>
+  </section>
+
+  <!-- Quick Links Widget -->
+  <section id="quicklinks-widget" aria-label="Quick links widget">
+    <div class="widget-inner">
+      <h2>Quick Links</h2>
+
+      <div class="ql-form">
+        <label for="ql-name-input" class="sr-only">Link name</label>
+        <input
+          type="text"
+          id="ql-name-input"
+          placeholder="Name"
+          aria-describedby="ql-error"
+        />
+
+        <label for="ql-url-input" class="sr-only">Link URL</label>
+        <input
+          type="url"
+          id="ql-url-input"
+          placeholder="https://example.com"
+          aria-describedby="ql-error"
+        />
+
+        <button id="ql-add" aria-label="Add quick link">＋ Add</button>
+        <span id="ql-error" class="inline-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <p id="ql-empty" class="ql-empty-msg" aria-live="polite">No quick links yet. Add one above!</p>
+      <div id="ql-list" aria-label="Quick links list"></div>
+
+      <!-- Storage error for quick links widget -->
+      <span
+        id="ql-storage-error"
+        class="inline-error storage-error hidden"
+        role="alert"
+        aria-live="polite"
+      >⚠️ Could not save quick links. Storage may be full.</span>
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

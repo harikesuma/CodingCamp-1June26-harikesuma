@@ -1,0 +1,489 @@
+/* ============================================================
+   CSS Custom Properties — Light Theme (default)
+   ============================================================ */
+:root {
+  /* --- Color palette --- */
+  --color-bg:            #c8a97e;       /* leather-tan background */
+  --color-bg-fallback:   #b08060;       /* solid fallback if texture fails */
+  --color-surface:       #f5efe6;       /* widget card surface (paper/ivory) */
+  --color-surface-alt:   #ede4d5;       /* slightly darker surface variant */
+  --color-border:        #c4a878;       /* border / bevel */
+  --color-border-dark:   #7a5c38;       /* deep border for 3-D effect */
+  --color-text:          #2c1a0e;       /* primary text */
+  --color-text-muted:    #6b4c30;       /* secondary / placeholder text */
+  --color-accent:        #8b4513;       /* saddlebrown accent */
+  --color-accent-light:  #d2834a;       /* lighter accent */
+  --color-error:         #c0392b;       /* validation / storage error */
+  --color-success:       #27ae60;       /* success / done state */
+  --color-overlay:       rgba(0,0,0,.08);
+
+  /* --- Shadows (skeuomorphic depth) --- */
+  --shadow-raised:
+    0 2px 0 var(--color-border-dark),
+    0 4px 10px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  --shadow-inset:
+    inset 0 2px 6px rgba(0,0,0,.4),
+    inset 0 1px 2px rgba(0,0,0,.25);
+  --shadow-widget:
+    0 6px 20px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.55);
+  --shadow-btn:
+    0 3px 0 var(--color-border-dark),
+    0 4px 8px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.55);
+  --shadow-btn-active:
+    0 1px 0 var(--color-border-dark),
+    0 2px 4px rgba(0,0,0,.25),
+    inset 0 1px 3px rgba(0,0,0,.25);
+
+  /* --- Fonts --- */
+  --font-heading:  cursive;
+  --font-body:     sans-serif;
+  --font-mono:     monospace;
+
+  /* --- Transitions --- */
+  --transition-fast:   80ms ease;
+  --transition-normal: 150ms ease;
+
+  /* --- Sizing --- */
+  --widget-radius: 10px;
+  --btn-radius:    6px;
+}
+
+/* ============================================================
+   Dark Theme Overrides
+   ============================================================ */
+[data-theme="dark"] {
+  --color-bg:            #1a1208;
+  --color-bg-fallback:   #100d06;
+  --color-surface:       #2a2015;
+  --color-surface-alt:   #332a1a;
+  --color-border:        #4a3820;
+  --color-border-dark:   #0d0a05;
+  --color-text:          #e8d5b0;
+  --color-text-muted:    #9a8060;
+  --color-accent:        #d2834a;
+  --color-accent-light:  #e8a870;
+  --color-error:         #e74c3c;
+  --color-success:       #2ecc71;
+  --color-overlay:       rgba(0,0,0,.35);
+
+  --shadow-raised:
+    0 2px 0 var(--color-border-dark),
+    0 4px 12px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-inset:
+    inset 0 2px 8px rgba(0,0,0,.7),
+    inset 0 1px 2px rgba(0,0,0,.5);
+  --shadow-widget:
+    0 6px 24px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  --shadow-btn:
+    0 3px 0 var(--color-border-dark),
+    0 4px 10px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.1);
+  --shadow-btn-active:
+    0 1px 0 var(--color-border-dark),
+    0 2px 4px rgba(0,0,0,.45),
+    inset 0 1px 4px rgba(0,0,0,.45);
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  min-height: 100vh;
+
+  /* Leather / fabric background texture */
+  background-color: var(--color-bg-fallback);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 4px,
+      rgba(0,0,0,.04) 4px,
+      rgba(0,0,0,.04) 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 4px,
+      rgba(255,255,255,.03) 4px,
+      rgba(255,255,255,.03) 8px
+    ),
+    linear-gradient(
+      160deg,
+      var(--color-bg) 0%,
+      var(--color-bg-fallback) 100%
+    );
+
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Utility: visually hidden (accessible) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   Layout — Widget Grid
+   ============================================================ */
+#theme-toggle {
+  align-self: flex-end;
+  font-size: 1.4rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+#theme-toggle:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+/* Widget sections share a card style */
+#greeting-widget,
+#timer-widget,
+#todo-widget,
+#quicklinks-widget {
+  width: 100%;
+  max-width: 680px;
+  background: var(--color-surface);
+  border-radius: var(--widget-radius);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-widget);
+}
+
+.widget-inner {
+  padding: 1.5rem;
+}
+
+h1, h2 {
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+  margin-bottom: .75rem;
+}
+
+/* ============================================================
+   Greeting Widget
+   ============================================================ */
+#greeting-time {
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: .1em;
+  text-shadow: 1px 1px 0 rgba(255,255,255,.6), -1px -1px 0 rgba(0,0,0,.2);
+}
+
+#greeting-date {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-bottom: .5rem;
+}
+
+#greeting-text {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  text-align: center;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.name-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+/* ============================================================
+   Timer Widget — clock-face style
+   ============================================================ */
+.timer-face {
+  text-align: center;
+}
+
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: 4rem;
+  font-weight: bold;
+  letter-spacing: .1em;
+  padding: .75rem 1.5rem;
+  border-radius: 8px;
+  display: inline-block;
+
+  /* Outset raised outer edge */
+  box-shadow:
+    0 4px 0 var(--color-border-dark),
+    0 6px 14px rgba(0,0,0,.4),
+    inset 0 3px 8px rgba(0,0,0,.35),
+    inset 0 -2px 0 rgba(255,255,255,.25);
+
+  background: var(--color-surface-alt);
+  margin-bottom: 1rem;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+#timer-alert {
+  background: var(--color-accent-light);
+  color: #fff;
+  border-radius: 6px;
+  padding: .6rem 1rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-inset);
+}
+
+.duration-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   To-Do Widget — notepad style
+   ============================================================ */
+.notepad {
+  /* Ruled-line paper background */
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(0,120,200,.12) 27px,
+      rgba(0,120,200,.12) 28px
+    ),
+    linear-gradient(var(--color-surface), var(--color-surface));
+  background-attachment: local;
+}
+
+.todo-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .75rem;
+}
+
+.todo-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .75rem;
+  flex-wrap: wrap;
+}
+
+#todo-count {
+  font-size: .85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .6rem;
+  border-radius: 4px;
+  background: var(--color-surface-alt);
+  box-shadow: var(--shadow-inset);
+  flex-wrap: wrap;
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.todo-text.done {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* ============================================================
+   Quick Links Widget
+   ============================================================ */
+.ql-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.ql-empty-msg {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-bottom: .5rem;
+}
+
+#ql-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+/* ============================================================
+   Shared Inputs & Buttons
+   ============================================================ */
+input[type="text"],
+input[type="url"],
+input[type="number"],
+select {
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--btn-radius);
+  padding: .4rem .65rem;
+  box-shadow: var(--shadow-inset);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow:
+    var(--shadow-inset),
+    0 0 0 2px rgba(139,69,19,.2);
+}
+
+button {
+  font-family: var(--font-body);
+  font-size: .9rem;
+  cursor: pointer;
+  border-radius: var(--btn-radius);
+  border: 2px solid var(--color-border);
+  padding: .4rem .9rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-normal);
+  user-select: none;
+}
+
+button:hover {
+  background: var(--color-surface-alt);
+}
+
+button:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Quick Link buttons — extra press effect */
+.ql-link-btn {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--btn-radius);
+  padding: .5rem 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ql-link-btn:active {
+  transform: scale(0.97) translateY(2px);
+  box-shadow:
+    0 1px 0 var(--color-border-dark),
+    0 1px 2px rgba(0,0,0,.2);
+}
+
+.ql-delete-btn {
+  font-size: .75rem;
+  padding: .2rem .4rem;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Inline Error / Storage Error Messages
+   ============================================================ */
+.inline-error {
+  font-size: .82rem;
+  color: var(--color-error);
+  flex-basis: 100%;
+  min-height: 1.1em;
+}
+
+.storage-error {
+  display: inline-block;
+  background: rgba(192,57,43,.08);
+  border: 1px solid var(--color-error);
+  border-radius: 4px;
+  padding: .3rem .6rem;
+  margin-top: .4rem;
+  width: 100%;
+}
